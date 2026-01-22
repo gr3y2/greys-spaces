@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grey's Space | Interior Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    letterSpacing: {
+                        tighter: '-0.04em',
+                        tight: '-0.02em',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background-color: #d6d3d1; border-radius: 20px; }
+        
+        /* Smooth fade for slider */
+        .fade-enter { opacity: 0; transform: translateY(10px); }
+        .fade-enter-active { opacity: 1; transform: translateY(0); transition: opacity 0.5s ease, transform 0.5s ease; }
+        
+        /* Subtle image zoom */
+        .group:hover .zoom-image { transform: scale(1.05); }
+        
+        /* Loader/Circle animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-stone-200 selection:text-stone-900">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 bg-stone-50/80 backdrop-blur-md border-b border-stone-200/50 transition-all duration-300">
+        <div class="max-w-screen-2xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-stone-900 text-stone-50 flex items-center justify-center rounded-lg">
+                    <span class="font-serif italic text-lg">G</span>
+                </div>
+                <span class="text-sm font-semibold tracking-tighter uppercase group-hover:opacity-70 transition-opacity">Grey's Space</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-sm font-medium text-stone-500 hover:text-stone-900 transition-colors">Home</a>
+                <a href="#gallery" class="text-sm font-medium text-stone-500 hover:text-stone-900 transition-colors">Gallery</a>
+                <a href="#services" class="text-sm font-medium text-stone-500 hover:text-stone-900 transition-colors">Services</a>
+                <a href="#about" class="text-sm font-medium text-stone-500 hover:text-stone-900 transition-colors">About</a>
+                <a href="#contact" class="px-4 py-2 text-xs font-semibold uppercase tracking-wide bg-stone-900 text-white rounded-md hover:bg-stone-700 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Mobile Hamburger -->
+            <button id="hamburger" class="md:hidden text-stone-900 focus:outline-none">
+                <iconify-icon icon="solar:hamburger-menu-linear" width="28" stroke-width="1.5"></iconify-icon>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="sideNav" class="fixed inset-0 bg-stone-50 z-50 transform translate-x-full transition-transform duration-300 flex flex-col p-8 md:hidden">
+        <div class="flex justify-end mb-8">
+            <button id="closeBtn" class="text-stone-900">
+                <iconify-icon icon="solar:close-circle-linear" width="32" stroke-width="1.5"></iconify-icon>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-6 text-2xl font-serif">
+            <a href="#home" class="hover:text-stone-500">Home</a>
+            <a href="#gallery" class="hover:text-stone-500">Projects</a>
+            <a href="#services" class="hover:text-stone-500">Services</a>
+            <a href="#about" class="hover:text-stone-500">About</a>
+            <a href="#contact" class="hover:text-stone-500">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2574&auto=format&fit=crop" 
+                 alt="Minimalist Interior" 
+                 class="w-full h-full object-cover opacity-90 brightness-[0.85]">
+        </div>
+        
+        <div class="relative z-10 max-w-4xl px-6 text-center text-white space-y-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm mb-4 animate-float">
+                <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                <span class="text-xs font-medium tracking-wide uppercase">Available for new projects</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif italic tracking-tight leading-none">
+                Curating <br> <span class="not-italic font-medium">Timeless Spaces With Grey</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-stone-200 max-w-xl mx-auto font-light leading-relaxed">
+                We build sleek solutions for digital and physical spaces. Transforming environments into havens of style and comfort.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <button class="px-8 py-3 bg-stone-50 text-stone-900 text-sm font-semibold rounded hover:bg-stone-200 transition-all">
+                    Explore Designs
+                </button>
+                <button class="px-8 py-3 bg-transparent border border-white/40 text-white text-sm font-semibold rounded hover:bg-white/10 transition-all backdrop-blur-sm">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects (Gallery) -->
+    <section id="gallery" class="py-24 px-6 md:px-12 max-w-screen-2xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div class="max-w-xl">
+                <span class="text-xs font-bold tracking-widest uppercase text-stone-500 mb-2 block">Portfolio</span>
+                <h2 class="text-3xl md:text-4xl font-serif text-stone-900 tracking-tight">Selected Works</h2>
+            </div>
+            <p class="text-stone-500 text-sm max-w-xs leading-relaxed">
+                Here are some standout designs tailored for our exclusive clientele.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project 1 -->
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] bg-stone-200">
+                    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=2670&auto=format&fit=crop" 
+                         alt="Wall Art" 
+                         class="zoom-image w-full h-full object-cover transition-transform duration-700 ease-out">
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-stone-900/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">Art Gallery</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+                </div>
+                <div class="mt-5 space-y-1">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-medium tracking-tight text-stone-900">The Modern Canvas</h3>
+                        <a href="#" class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-stone-900">
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="24"></iconify-icon>
+                        </a>
+                    </div>
+                    <p class="text-sm text-stone-500">Wall Art & Paintings</p>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] bg-stone-200">
+                    <img src="https://images.unsplash.com/photo-1581539250439-c96689b516dd?q=80&w=2565&auto=format&fit=crop" 
+                         alt="Sculptures" 
+                         class="zoom-image w-full h-full object-cover transition-transform duration-700 ease-out">
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-stone-900/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">Ceramics</span>
+                    </div>
+                </div>
+                <div class="mt-5 space-y-1">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-medium tracking-tight text-stone-900">Antique Forms</h3>
+                        <a href="#" class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-stone-900">
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="24"></iconify-icon>
+                        </a>
+                    </div>
+                    <p class="text-sm text-stone-500">Vases & Sculptures</p>
+                </div>
+            </div>
+
+            <!-- Project 3 (Slider Placeholder) -->
+            <div class="group cursor-pointer relative">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] bg-stone-200 slider-container">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=2670&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100" alt="Sofa 1">
+                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=2680&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0" alt="Sofa 2">
+                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=2670&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0" alt="Sofa 3">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-stone-900/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">Living</span>
+                    </div>
+                </div>
+                <div class="mt-5 space-y-1">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-medium tracking-tight text-stone-900">Luxury Lounging</h3>
+                        <a href="#" class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-stone-900">
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="24"></iconify-icon>
+                        </a>
+                    </div>
+                    <p class="text-sm text-stone-500">Sofas & Lounge Chairs</p>
+                </div>
+            </div>
+
+            <div class="group cursor-pointer relative">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] bg-stone-200 slider-container">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=2670&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100" alt="Sofa 1">
+                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=2680&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0" alt="Sofa 2">
+                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=2670&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0" alt="Sofa 3">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-stone-900/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">Living</span>
+                    </div>
+                </div>
+                <div class="mt-5 space-y-1">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-medium tracking-tight text-stone-900">Luxury Lounging</h3>
+                        <a href="#" class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-stone-900">
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="24"></iconify-icon>
+                        </a>
+                    </div>
+                    <p class="text-sm text-stone-500">Sofas & Lounge Chairs</p>
+                </div>
+            </div>
+
+            <div class="group cursor-pointer relative">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] bg-stone-200 slider-container">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=2670&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100" alt="Sofa 1">
+                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=2680&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0" alt="Sofa 2">
+                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=2670&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0" alt="Sofa 3">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-stone-900/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">Living</span>
+                    </div>
+                </div>
+                <div class="mt-5 space-y-1">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-medium tracking-tight text-stone-900">Luxury Lounging</h3>
+                        <a href="#" class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-stone-900">
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="24"></iconify-icon>
+                        </a>
+                    </div>
+                    <p class="text-sm text-stone-500">Sofas & Lounge Chairs</p>
+                </div>
+            </div>
+
+            <div class="group cursor-pointer relative">
+                <div class="relative overflow-hidden rounded-xl aspect-[4/5] bg-stone-200 slider-container">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=2670&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100" alt="Sofa 1">
+                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=2680&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0" alt="Sofa 2">
+                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=2670&auto=format&fit=crop" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0" alt="Sofa 3">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-stone-900/90 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-sm">Living</span>
+                    </div>
+                </div>
+                <div class="mt-5 space-y-1">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-medium tracking-tight text-stone-900">Luxury Lounging</h3>
+                        <a href="#" class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-stone-900">
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="24"></iconify-icon>
+                        </a>
+                    </div>
+                    <p class="text-sm text-stone-500">Sofas & Lounge Chairs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 flex justify-center">
+            <button class="group relative px-6 py-3 overflow-hidden rounded-lg bg-stone-100 text-stone-900 shadow-sm transition-all hover:bg-stone-200 hover:shadow-md">
+                <span class="relative text-sm font-semibold tracking-wide flex items-center gap-2">
+                    View All Projects
+                    <iconify-icon icon="solar:arrow-right-linear" class="transition-transform group-hover:translate-x-1"></iconify-icon>
+                </span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white border-y border-stone-100">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-16 max-w-2xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-serif text-stone-900 mb-4 tracking-tight">Our Expertise</h2>
+                <p class="text-stone-500 text-sm md:text-base">Creative and technical solutions for every dimension of your life.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="p-8 rounded-2xl bg-stone-50 border border-stone-100 hover:border-stone-300 transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-white rounded-lg border border-stone-200 flex items-center justify-center mb-6 text-stone-900 shadow-sm group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:home-linear" width="24" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-stone-900 mb-3 tracking-tight">Apartments</h3>
+                    <p class="text-sm text-stone-500 leading-relaxed mb-6">
+                        From modern minimalism to luxurious elegance, creating spaces that reflect personality.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Space Planning
+                        </li>
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Decor Styling
+                        </li>
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Refurbishment
+                        </li>
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Alexander
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-8 rounded-2xl bg-stone-50 border border-stone-100 hover:border-stone-300 transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-white rounded-lg border border-stone-200 flex items-center justify-center mb-6 text-stone-900 shadow-sm group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:buildings-2-linear" width="24" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-stone-900 mb-3 tracking-tight">Office Spaces</h3>
+                    <p class="text-sm text-stone-500 leading-relaxed mb-6">
+                        Workspaces that spark innovation. Functional, beautiful, and tailored for business.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Private Offices
+                        </li>
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Meeting Rooms
+                        </li>
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Coworking Layouts
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-8 rounded-2xl bg-stone-50 border border-stone-100 hover:border-stone-300 transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-white rounded-lg border border-stone-200 flex items-center justify-center mb-6 text-stone-900 shadow-sm group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:wineglass-linear" width="24" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-stone-900 mb-3 tracking-tight">Event Houses</h3>
+                    <p class="text-sm text-stone-500 leading-relaxed mb-6">
+                        Breathtaking venues for galas and launches, tailored to exceed expectations.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Wedding Venues
+                        </li>
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Networking Events
+                        </li>
+                        <li class="flex items-center gap-2 text-xs font-medium text-stone-600">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-stone-800"></iconify-icon> Product Launches
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 max-w-screen-2xl mx-auto px-6 md:px-12">
+        <div class="flex flex-col lg:flex-row items-center gap-16">
+            <div class="flex-1 space-y-6">
+                <span class="text-xs font-bold tracking-widest uppercase text-stone-400">Our Story</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-stone-900 tracking-tight leading-tight">
+                    Designing with <br> <i class="text-stone-500">Purpose & Passion</i>
+                </h2>
+                <div class="space-y-4 text-stone-600 text-sm md:text-base leading-relaxed max-w-lg">
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure nostrum, error earum facere excepturi optio quae provident laborum, officia modi enim. Quam debitis delectus ullam nam odio nesciunt.
+                    </p>
+                    <p>
+                        Quas, at possimus odit numquam eos, repudiandae soluta eaque. Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident laborum, officia modi enim.
+                    </p>
+                </div>
+                <div class="pt-4 flex gap-4">
+                    <button class="text-sm font-semibold border-b border-stone-900 pb-1 hover:text-stone-600 hover:border-stone-600 transition-colors">
+                        Read Our Story
+                    </button>
+                    <button class="text-sm font-semibold border-b border-transparent pb-1 text-stone-500 hover:text-stone-900 transition-colors">
+                        Join The Team
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-1 relative w-full max-w-xl">
+                <div class="relative rounded-lg overflow-hidden">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" 
+                         alt="Studio Interior" 
+                         class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+                <!-- Floating Badge -->
+                <div class="absolute -bottom-6 -left-6 md:-left-12 bg-white p-6 rounded-lg shadow-xl border border-stone-100 max-w-[180px]">
+                    <p class="text-3xl font-serif font-medium text-stone-900">10+</p>
+                    <p class="text-xs text-stone-500 uppercase tracking-wider mt-1">Years Experience in Design</p>
+                </div>
+                <div class="absolute -z-10 -top-6 -right-6 w-32 h-32 bg-stone-200 rounded-full blur-2xl opacity-60"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="py-24 bg-stone-900 text-stone-50 overflow-hidden relative">
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <div class="mb-12">
+                <iconify-icon icon="solar:quote-up-square-linear" width="40" class="text-stone-600"></iconify-icon>
+            </div>
+            
+            <div id="testimonial-container" class="min-h-[250px] flex items-center justify-center">
+                <!-- Content injected via JS -->
+            </div>
+
+            <div class="flex justify-center gap-2 mt-8">
+                <button onclick="prevTestimonial()" class="p-2 rounded-full border border-stone-700 hover:bg-stone-800 transition-colors text-stone-400">
+                    <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+                </button>
+                <button onclick="nextTestimonial()" class="p-2 rounded-full border border-stone-700 hover:bg-stone-800 transition-colors text-stone-400">
+                    <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                </button>
+            </div>
+        </div>
+        <!-- Abstract BG elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
+             <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-stone-700 rounded-full blur-[100px]"></div>
+        </div>
+    </section>
+
+    <!-- Contact & Newsletter Combined -->
+    <section id="contact" class="py-24 max-w-screen-2xl mx-auto px-6 md:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <!-- Contact Info -->
+            <div class="space-y-8">
+                <div class="space-y-2">
+                    <h2 class="text-3xl font-serif text-stone-900 tracking-tight">Let's Talk</h2>
+                    <p class="text-stone-500">We’d love to hear from you. Reach us through any of these channels.</p>
+                </div>
+                
+                <div class="grid gap-6">
+                    <div class="flex items-start gap-4 p-4 rounded-lg bg-stone-50 border border-stone-100">
+                        <div class="p-2 bg-white rounded-md border border-stone-200 text-stone-900">
+                            <iconify-icon icon="solar:map-point-linear" width="20"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-stone-900">Location</h4>
+                            <p class="text-sm text-stone-500 mt-1">Lagos, Nigeria</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-lg bg-stone-50 border border-stone-100">
+                        <div class="p-2 bg-white rounded-md border border-stone-200 text-stone-900">
+                            <iconify-icon icon="solar:phone-calling-linear" width="20"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-stone-900">Phone</h4>
+                            <p class="text-sm text-stone-500 mt-1">+234 123 456 7890</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-lg bg-stone-50 border border-stone-100">
+                        <div class="p-2 bg-white rounded-md border border-stone-200 text-stone-900">
+                            <iconify-icon icon="solar:clock-circle-linear" width="20"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-stone-900">Hours</h4>
+                            <p class="text-sm text-stone-500 mt-1">Mon – Fri: 9am – 6pm</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 pt-4">
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border border-stone-200 text-stone-600 hover:bg-stone-900 hover:text-white transition-all">
+                        <iconify-icon icon="solar:camera-minimalistic-linear" width="20"></iconify-icon>
+                    </a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border border-stone-200 text-stone-600 hover:bg-stone-900 hover:text-white transition-all">
+                        <iconify-icon icon="solar:gallery-wide-linear" width="20"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-white p-8 rounded-2xl border border-stone-100 shadow-xl shadow-stone-200/50">
+                <h3 class="text-xl font-medium mb-6">Send a Message</h3>
+                <form class="space-y-5">
+                    <div class="grid grid-cols-2 gap-5">
+                        <div class="space-y-1">
+                            <label class="text-xs font-medium text-stone-500 uppercase">Name</label>
+                            <input type="text" class="w-full bg-stone-50 border-b-2 border-stone-200 focus:border-stone-900 focus:outline-none p-2 transition-colors text-sm" placeholder="John Doe" required />
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-medium text-stone-500 uppercase">Email</label>
+                            <input type="email" class="w-full bg-stone-50 border-b-2 border-stone-200 focus:border-stone-900 focus:outline-none p-2 transition-colors text-sm" placeholder="john@example.com" required />
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-stone-500 uppercase">Subject</label>
+                        <input type="text" class="w-full bg-stone-50 border-b-2 border-stone-200 focus:border-stone-900 focus:outline-none p-2 transition-colors text-sm" placeholder="Project Inquiry" required />
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-medium text-stone-500 uppercase">Message</label>
+                        <textarea class="w-full bg-stone-50 border-b-2 border-stone-200 focus:border-stone-900 focus:outline-none p-2 transition-colors text-sm min-h-[120px]" placeholder="Tell us about your space..." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-stone-900 text-white text-sm font-semibold rounded hover:bg-stone-800 transition-colors mt-2">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="mt-24 p-12 bg-stone-100 rounded-2xl text-center">
+            <h2 class="text-2xl font-serif text-stone-900 mb-2">Subscribe to Our Newsletter</h2>
+            <p class="text-stone-500 text-sm mb-6">Stay updated with our latest drops and architectural insights.</p>
+            <div class="max-w-md mx-auto flex gap-2">
+                <input type="email" id="emailInput" placeholder="email@address.com" class="flex-1 px-4 py-3 rounded-lg border border-stone-200 focus:border-stone-900 focus:outline-none text-sm" />
+                <button onclick="showSuccess()" class="px-6 py-3 bg-stone-900 text-white text-sm font-semibold rounded-lg hover:bg-stone-800 transition-colors">Subscribe</button>
+            </div>
+            <p id="successMessage" class="mt-4 text-xs font-medium h-4"></p>
+        </div>
+    </section>
+
+    <!-- Info Grid -->
+    <section class="bg-stone-900 text-stone-400 py-16 px-6 border-t border-stone-800">
+        <div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 text-sm">
+            <div class="space-y-4">
+                <h3 class="text-stone-100 font-serif text-lg">Grey's Space</h3>
+                <p>Design, build, and deliver. One line at a time. Creating timeless interiors for the modern world.</p>
+            </div>
+            <div>
+                <h4 class="text-stone-100 font-semibold mb-4">Sitemap</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Home</a></li>
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Projects</a></li>
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">About</a></li>
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-stone-100 font-semibold mb-4">Explore</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Templates</a></li>
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Articles</a></li>
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Gallery</a></li>
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-stone-100 font-semibold mb-4">Legal</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-stone-100 transition-colors">Cookie Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-600 py-6 px-6 text-xs border-t border-stone-900">
+        <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>© 2025 Grey’s Office. All rights reserved.</div>
+            <div class="flex gap-6 text-lg">
+                <a href="#" class="hover:text-stone-200 transition-colors"><iconify-icon icon="solar:camera-minimalistic-linear"></iconify-icon></a>
+                <a href="#" class="hover:text-stone-200 transition-colors"><iconify-icon icon="solar:figma-file-linear"></iconify-icon></a>
+                <a href="#" class="hover:text-stone-200 transition-colors"><iconify-icon icon="solar:basketball-linear"></iconify-icon></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const sideNav = document.getElementById('sideNav');
+        const closeBtn = document.getElementById('closeBtn');
+
+        hamburger.addEventListener('click', () => {
+            sideNav.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sideNav.classList.add('translate-x-full');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('#sideNav a').forEach(link => {
+            link.addEventListener('click', () => {
+                sideNav.classList.add('translate-x-full');
+            });
+        });
+
+        // Testimonials
+        const testimonials = [
+            {
+                img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop',
+                name: 'Sarah Johnson',
+                role: 'Founder, BloomCo',
+                text: 'Grey’s Space translated our vague vision into a concrete masterpiece. The attention to detail in the lounge areas was simply impeccable.',
+                rating: 5
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop',
+                name: 'James Morrow',
+                role: 'Digital Strategist',
+                text: 'Minimalist yet warm. They understood exactly how to balance functionality with high-end aesthetics for our office renovation.',
+                rating: 5
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop',
+                name: 'Anita Lee',
+                role: 'Entrepreneur',
+                text: 'Professional from start to finish. The team brings a level of sophistication that is rare to find. Highly recommended.',
+                rating: 4.5
+            }
+        ];
+
+        let currentTestimonial = 0;
+        const tContainer = document.getElementById('testimonial-container');
+
+        function renderTestimonial(index) {
+            const t = testimonials[index];
+            // Animate out
+            tContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                tContainer.innerHTML = `
+                    <div class="flex flex-col items-center gap-6">
+                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" class="w-16 h-16 rounded-full border-2 border-stone-600 object-cover" alt="${t.name}">
+                        <p class="text-xl md:text-2xl font-serif italic text-stone-200 max-w-2xl leading-relaxed">"${t.text}"</p>
+                        <div class="text-center">
+                            <h4 class="text-base font-semibold text-white">${t.name}</h4>
+                            <p class="text-xs text-stone-500 uppercase tracking-wide mt-1">${t.role}</p>
+                            <div class="flex gap-1 justify-center mt-2 text-yellow-600/80 text-sm">
+                                ${Array(Math.floor(t.rating)).fill('<iconify-icon icon="solar:star-bold"></iconify-icon>').join('')}
+                                ${t.rating % 1 !== 0 ? '<iconify-icon icon="solar:star-bold-duotone"></iconify-icon>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                // Animate in
+                tContainer.style.opacity = '1';
+                tContainer.style.transition = 'opacity 0.5s ease-in-out';
+            }, 300);
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            renderTestimonial(currentTestimonial);
+        }
+
+        function prevTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+            renderTestimonial(currentTestimonial);
+        }
+
+        // Init Testimonial
+        renderTestimonial(0);
+
+        // Auto slide testimonials
+        setInterval(nextTestimonial, 6000);
+
+        // Image Slider for Project 3
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        setInterval(() => {
+            slides[currentSlide].classList.remove('opacity-100');
+            slides[currentSlide].classList.add('opacity-0');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.remove('opacity-0');
+            slides[currentSlide].classList.add('opacity-100');
+        }, 4000);
+
+        // Newsletter
+        function showSuccess() {
+            const input = document.getElementById('emailInput');
+            const msg = document.getElementById('successMessage');
+            if(input.value.includes('@')) {
+                msg.textContent = 'Welcome to the inner circle.';
+                msg.className = 'mt-4 text-xs font-medium text-green-600';
+                input.value = '';
+            } else {
+                msg.textContent = 'Please enter a valid email.';
+                msg.className = 'mt-4 text-xs font-medium text-red-500';
+            }
+        }
+    </script>
+</body>
+</html>
